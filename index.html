@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muhammad Aminuddin | Digital Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portfolio.css">
+  <style>
+    /* Stacked Qualities Layout: Soft Skills Top, Activities & Achievements Bottom */
+    #qualities .qualities-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    /* Enlarged Achievement Thumbnails */
+    #qualities .ach-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    #qualities .ach-item {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    #qualities .ach-thumb {
+      width: 155px;
+      height: 155px;
+      min-width: 155px;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #qualities .ach-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    #qualities .ach-fallback {
+      font-size: 2.75rem;
+    }
+
+    #qualities .ach-content {
+      flex: 1;
+    }
+
+    /* Wider Project Popup Modal & Uncropped Full-Image 3-Column Gallery */
+    #modal .modal-box {
+      width: min(1020px, 94vw);
+      max-width: 1020px;
+      padding: 2rem 2.25rem;
+    }
+
+    .modal-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      align-items: start;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .modal-gallery[hidden] {
+      display: none;
+    }
+
+    .modal-gallery-item {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(110, 231, 183, 0.24);
+      background: rgba(10, 24, 18, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+    }
+
+    .modal-gallery-item img {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .modal-gallery-item:hover img {
+      transform: scale(1.03);
+    }
+
+    .modal-gallery-ph {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.55);
+      text-align: center;
+      padding: 1.5rem 0.75rem;
+    }
+
+    @media (max-width: 768px) {
+      #modal .modal-box {
+        padding: 1.5rem 1.25rem;
+      }
+
+      .modal-gallery {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+      }
+
+      .modal-gallery-item img {
+        max-height: 420px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      #qualities .ach-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      #qualities .ach-thumb {
+        width: 100%;
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#home" class="brand" data-link aria-label="Aminuddin Home">
+        <img src="logo12.png" alt="Aminuddin Logo" class="brand-logo" onerror="this.onerror=function(){this.replaceWith(Object.assign(document.createElement('span'),{className:'brand-text',textContent:'Aminuddin'}))};this.src='logo12.jpg'">
+      </a>
+      <ul>
+        <li><a href="#home" data-link class="active" aria-current="true">Home</a></li>
+        <li><a href="#about" data-link>About</a></li>
+        <li><a href="#education" data-link>Education</a></li>
+        <li><a href="#projects" data-link>Projects</a></li>
+        <li><a href="#gallery" data-link>Gallery</a></li>
+        <li><a href="#qualities" data-link>Qualities</a></li>
+        <li><a href="#contact" data-link>Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- 1. HOME -->
+    <section class="view" id="home">
+      <div class="hero">
+        <div class="hero-text">
+          <p class="eyebrow">BITS · Universiti Teknikal Malaysia Melaka</p>
+          <h1>Welcome to<br><span class="grad">My Portfolio</span></h1>
+          <p class="lead">Hi, I'm <strong>Muhammad Aminuddin</strong>. A <span id="typed" aria-live="off"></span><span class="caret"></span></p>
+          <p class="muted">I design and build friendly, usable digital experiences and distributed software systems. Explore my academic journey, projects, and qualities.</p>
+          <div class="btn-row">
+            <a class="btn primary" href="#projects">View Projects</a>
+            <a class="btn ghost" href="#contact">Contact Me</a>
+          </div>
+          <p class="scroll-hint">Scroll</p>
+        </div>
+
+        <div class="hero-visual">
+          <svg id="logo" class="logo" viewBox="0 0 520 320" role="img" aria-label="Aminuddin – Universiti Teknikal Malaysia">
+            <path id="loopBase" class="loop-base" d="M60,150 C60,90 110,70 170,78 C230,86 260,60 330,62 C400,64 470,50 470,120 C470,190 450,210 400,215 C340,220 300,190 240,200 C180,210 120,230 80,200 C62,186 60,170 60,150 Z"/>
+            <path id="loop" class="loop" pathLength="1000" d="M60,150 C60,90 110,70 170,78 C230,86 260,60 330,62 C400,64 470,50 470,120 C470,190 450,210 400,215 C340,220 300,190 240,200 C180,210 120,230 80,200 C62,186 60,170 60,150 Z"/>
+            <g id="keys"></g>
+            <text x="262" y="168" text-anchor="middle" class="logo-name">Aminuddin</text>
+            <text x="262" y="268" text-anchor="middle" class="logo-sub">Universiti Teknikal Malaysia</text>
+          </svg>
+
+          <aside class="card player" aria-label="Music player">
+            <div class="cover" aria-hidden="true">♪</div>
+            <div class="player-info">
+              <h3>Focus Mode</h3>
+              <p class="muted">Ambient tune while you browse</p>
+              <div class="bars" id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <button class="icon-btn" id="playBtn" type="button" aria-label="Play ambient music" aria-pressed="false">▶</button>
+          </aside>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="card stat"><b>3.75</b><span>Current UTeM GPA</span></div>
+        <div class="card stat"><b>4</b><span>Academic projects</span></div>
+        <div class="card stat"><b>3.92</b><span>Diploma CGPA (PSMZA)</span></div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT -->
+    <section class="view" id="about">
+      <h2 class="title">About <span class="grad">Me</span></h2>
+      <div class="split">
+        <figure class="photo">
+          <img src="gambarprofile.jpg" alt="Portrait of Muhammad Aminuddin Bin Roslim" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'Add your photo: gambarprofile.jpg'}))">
+        </figure>
+        <div class="card">
+          <h3>Personal Details</h3>
+          <p>I am a Year 3 Bachelor of Computer Science (Software Development) student at Universiti Teknikal Malaysia Melaka (UTeM). Passionate about full-stack mobile/web apps, distributed microservices, and user-centered design, I enjoy turning real-world problems into clean, practical software.</p>
+          <dl class="details">
+            <dt>Full name</dt><dd>MUHAMMAD AMINUDDIN BIN ROSLIM</dd>
+            <dt>Location</dt><dd>Melaka, Malaysia</dd>
+            <dt>Programme</dt><dd>Bachelor of Computer Science (Software Development)</dd>
+            <dt>Interests</dt><dd>Vibe Coder, Full-Stack &amp; Distributed Systems</dd>
+            <dt>Languages</dt><dd>Bahasa Melayu, English</dd>
+          </dl>
+          <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener noreferrer">View CV</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EDUCATION -->
+    <section class="view" id="education">
+      <h2 class="title">Academic <span class="grad">History</span></h2>
+      <p class="section-note muted">Click any card to view coursework, leadership roles, and highlights.</p>
+      <ol class="timeline">
+        <li class="card edu-card" role="button" tabindex="0" aria-expanded="false">
+          <div class="edu-head">
+            <div>
+              <time>2025 – Present</time>
+              <h3>Universiti Teknikal Malaysia Melaka (UTeM)</h3>
+              <p class="muted">Bachelor of Computer Science (Software Development) · Current GPA: 3.75</p>
+            </div>
+            <span class="edu-chevron" aria-hidden="true">▾</span>
+          </div>
+          <div class="edu-body" hidden>
+            <ul class="plain check edu-list">
+              <li><strong>Academic Standing:</strong> Improved semester GPA from 3.67 to 3.75 at Faculty of Information &amp; Communication Technology (FTMK)</li>
+              <li><strong>Core Coursework:</strong> Human-Computer Interaction, Distributed Application Development, Database Systems, Algorithm Analysis &amp; Workshop 1–2</li>
+              <li><strong>Engineering Focus:</strong> Full-stack mobile/web systems (Flutter, Spring Boot, PHP/MySQL) and distributed microservices</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="card edu-card" role="button" tabindex="0" aria-expanded="false">
+          <div class="edu-head">
+            <div>
+              <time>2022 – 2025</time>
+              <h3>Polytechnic Sultan Mizan Zainal Abidin (PSMZA)</h3>
+              <p class="muted">Diploma in Information Technology (Digital Technology) · CGPA: 3.87</p>
+            </div>
+            <span class="edu-chevron" aria-hidden="true">▾</span>
+          </div>
+          <div class="edu-body" hidden>
+            <ul class="plain check edu-list">
+              <li><strong>Academic Distinction:</strong> Graduated with First-Class CGPA of 3.87 in Digital Technology</li>
+              <li><strong>Leadership Role:</strong> Leader of Multimedia &amp; Technical Executive Committee in Pembimbing Rakan Sebaya Politeknik (PRSP)</li>
+              <li><strong>Activities &amp; Service:</strong> Active campus volunteer and lead designer for event posters and digital media campaigns</li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="card edu-card" role="button" tabindex="0" aria-expanded="false">
+          <div class="edu-head">
+            <div>
+              <time>2017 – 2021</time>
+              <h3>Sekolah Menengah Kebangsaan Sultan Ismail</h3>
+              <p class="muted">SPM · Science Stream</p>
+            </div>
+            <span class="edu-chevron" aria-hidden="true">▾</span>
+          </div>
+          <div class="edu-body" hidden>
+            <ul class="plain check edu-list">
+              <li><strong>Academic Track:</strong> Pure Science &amp; Mathematics Stream</li>
+              <li><strong>Student Leadership:</strong> President of the STEM Club, organizing science and technology initiatives</li>
+              <li><strong>Peer Mentorship:</strong> Active member of Pembimbing Rakan Sebaya (PRS)</li>
+              <li><strong>Co-curricular Excellence:</strong> Represented the Police Cadet Corps (Kadet Polis) in foot drill competitions up to the Kelantan state level</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 4. PROJECTS -->
+    <section class="view" id="projects">
+      <h2 class="title">Academic <span class="grad">Projects</span></h2>
+      <p class="section-note muted">Select a project to open its case study.</p>
+      <div class="grid" id="projectGrid"></div>
+    </section>
+
+    <!-- 5. GALLERY -->
+    <section class="view" id="gallery">
+      <h2 class="title">My <span class="grad">Gallery</span></h2>
+      <p class="section-note muted">Certificates, volunteering and poster designs from my diploma years at PSMZA.</p>
+      <div class="tabs" id="galleryTabs" role="group" aria-label="Filter gallery"></div>
+      <div class="gallery" id="galleryGrid"></div>
+    </section>
+
+    <!-- 6. QUALITIES -->
+    <section class="view" id="qualities">
+      <h2 class="title">Personal <span class="grad">Qualities</span></h2>
+
+      <!-- Technical Skills -->
+      <div class="card">
+        <h3>Technical Skills</h3>
+        <div class="skills-categories" id="skills"></div>
+      </div>
+
+      <!-- Stacked: Soft Skills on Top, Activities & Achievements Below -->
+      <div class="qualities-stack">
+        <!-- TOP: Soft Skills -->
+        <div class="card">
+          <h3>Soft Skills</h3>
+          <ul class="qual" id="soft"></ul>
+        </div>
+
+        <!-- BOTTOM: Activities & Achievements (Large Images) -->
+        <div class="card">
+          <h3>Activities &amp; Achievements</h3>
+          <ul class="ach-list" id="achievements">
+            <li class="ach-item">
+              <div class="ach-thumb">
+                <img src="dkn.jpg" alt="UTeM FTMK Academic Achievement" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ach-fallback',textContent:'🎓'}))">
+              </div>
+              <div class="ach-content">
+                <span class="badge">UTeM · FTMK</span>
+                <strong>Improved Bachelor GPA from 3.67 to 3.75</strong>
+                <p>Consistent academic excellence in Bachelor of Computer Science (Software Development).</p>
+              </div>
+            </li>
+            <li class="ach-item">
+              <div class="ach-thumb">
+                <img src="gmbrgrad.png" alt="PSMZA First-Class Diploma Graduation" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ach-fallback',textContent:'🏆'}))">
+              </div>
+              <div class="ach-content">
+                <span class="badge">PSMZA · First-Class</span>
+                <strong>Graduated with 3.87 CGPA in Diploma in IT</strong>
+                <p>Diploma in Information Technology (Digital Technology) at Polytechnic Sultan Mizan Zainal Abidin.</p>
+              </div>
+            </li>
+            <li class="ach-item">
+              <div class="ach-thumb">
+                <img src="stem3.png" alt="PRSP Exco Leader and STEM Club President" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ach-fallback',textContent:'🚀'}))">
+              </div>
+              <div class="ach-content">
+                <span class="badge">Student Leadership</span>
+                <strong>Multimedia &amp; Technical Exco Leader (PRSP) &amp; STEM Club President</strong>
+                <p>Led campus digital media campaigns, technical operations, and student STEM initiatives.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT -->
+    <section class="view" id="contact">
+      <h2 class="title">Get in <span class="grad">Touch</span></h2>
+      <div class="contact-intro">
+        <p class="status-pill"><i></i> Open for internship &amp; graduate opportunities</p>
+        <p class="big">Let's build something <span class="grad">meaningful</span> together.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="links">
+          <div class="link-card">
+            <a class="link-main" href="mailto:B032510779@student.utem.edu.my">
+              <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#0d1511" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+              <span><small>Email</small><strong>B032510779@student.utem.edu.my</strong></span>
+            </a>
+            <button class="copy" id="copyMail" type="button" aria-label="Copy email address">Copy</button>
+          </div>
+          <div class="link-card">
+            <a class="link-main" href="https://www.linkedin.com/in/unknown-undefined-930471454/" target="_blank" rel="noopener">
+              <span class="tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linkedin/linkedin-original.svg" alt=""></span>
+              <span><small>LinkedIn</small><strong>Aminuddin</strong></span>
+            </a>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="link-card">
+            <a class="link-main" href="https://github.com/Aminuddin3757" target="_blank" rel="noopener">
+              <span class="tile"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt=""></span>
+              <span><small>GitHub</small><strong>Aminuddin3757</strong></span>
+            </a>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </div>
+        </div>
+
+        <form class="card glow-card" id="form" novalidate>
+          <h3>Send a Message</h3>
+          <div class="field"><input id="name" name="name" placeholder=" " required autocomplete="name"><label for="name">Your name</label></div>
+          <div class="field"><input id="email" name="email" type="email" placeholder=" " required autocomplete="email"><label for="email">Your email</label></div>
+          <div class="field"><textarea id="msg" name="msg" rows="4" placeholder=" " required></textarea><label for="msg">Message</label></div>
+          <button class="btn primary" type="submit">Send message</button>
+          <p class="status" id="status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- PROJECT CASE STUDY MODAL (With 3 Full-View Images) -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+    <div class="card modal-box">
+      <button class="icon-btn close" id="close" type="button" aria-label="Close">✕</button>
+      <span class="badge" id="mCat"></span>
+      <h3 id="mTitle"></h3>
+      <p class="muted" id="mMeta"></p>
+      <p id="mDesc"></p>
+
+      <!-- 3 Project Screenshots / Images -->
+      <div class="modal-gallery" id="mGallery" hidden></div>
+
+      <h4>Key highlights</h4>
+      <ul class="plain check" id="mList"></ul>
+      <h4>How it works</h4>
+      <ol class="flow" id="mFlow"></ol>
+      <h4>Tech stack</h4>
+      <div class="chips" id="mTags"></div>
+    </div>
+  </div>
+
+  <!-- GALLERY LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery viewer" hidden>
+    <button class="icon-btn lb-close" id="lbClose" type="button" aria-label="Close viewer">✕</button>
+    <button class="icon-btn lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous item">‹</button>
+    <figure class="lb-figure">
+      <div class="lb-media" id="lbMedia"></div>
+      <figcaption>
+        <span class="badge" id="lbType"></span>
+        <h3 id="lbTitle"></h3>
+        <p class="muted" id="lbMeta"></p>
+        <p id="lbDesc"></p>
+        <div class="lb-foot">
+          <small class="muted" id="lbCount"></small>
+          <a class="btn ghost lb-open" id="lbOpen" href="#" target="_blank" rel="noopener noreferrer" hidden>Open full file ↗</a>
+        </div>
+      </figcaption>
+    </figure>
+    <button class="icon-btn lb-nav lb-next" id="lbNext" type="button" aria-label="Next item">›</button>
+  </div>
+
+  <button class="motion-btn" id="motionBtn" type="button" aria-pressed="true" aria-label="Turn background motion off">✦ Motion: On</button>
+
+  <footer class="site-footer">
+    <div class="footer-socials" aria-label="Social media links">
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/yourusername" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+      </a>
+
+      <!-- Facebook -->
+      <a href="https://www.facebook.com/yourusername" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+        </svg>
+      </a>
+
+      <!-- Threads -->
+      <a href="https://www.threads.net/@yourusername" target="_blank" rel="noopener noreferrer" aria-label="Threads" title="Threads">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12a7 7 0 1 0-7 7c3.87 0 6-2.2 6-5.2 0-2.5-1.6-4.1-4.1-4.1-2.2 0-3.7 1.4-3.7 3.3 0 1.7 1.2 2.9 2.8 2.9 1.6 0 2.7-1.1 2.7-2.8V8.5"/>
+        </svg>
+      </a>
+
+      <!-- GitHub -->
+      <a href="https://github.com/Aminuddin3757" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+        </svg>
+      </a>
+
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/unknown-undefined-930471454/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+          <rect x="2" y="9" width="4" height="12"/>
+          <circle cx="4" cy="4" r="2"/>
+        </svg>
+      </a>
+    </div>
+    <p class="footer-copy">© 2026 Muhammad Aminuddin Bin Roslim</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
